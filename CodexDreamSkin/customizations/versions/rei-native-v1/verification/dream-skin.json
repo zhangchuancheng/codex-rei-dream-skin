@@ -1,0 +1,110 @@
+{
+  "mode": "verify",
+  "port": 9335,
+  "targets": [
+    {
+      "targetId": "54A7B7379AE658189214E7D001D377FA",
+      "markers": {
+        "shell": true,
+        "sidebar": true,
+        "composer": true,
+        "main": false,
+        "generic": true
+      },
+      "result": {
+        "installed": true,
+        "version": "1.5.21",
+        "expectedVersion": "1.5.21",
+        "themeId": "rei-crimson-ice",
+        "revision": "eec0b92f6d56bd467cbb",
+        "styleMode": "adopted",
+        "stylePresent": true,
+        "scope": {
+          "state": "thread",
+          "baseState": "thread",
+          "overlay": false,
+          "level": "L1",
+          "missingL1": []
+        },
+        "businessClassPollution": 0,
+        "homePresent": false,
+        "suggestionsPresent": false,
+        "homeSurface": null,
+        "settingsAnchor": null,
+        "hero": null,
+        "cards": [],
+        "visibleCardCount": 0,
+        "suggestionLabels": [],
+        "suggestionLabelColorsMatch": true,
+        "composer": {
+          "x": 440,
+          "y": 763,
+          "width": 736,
+          "height": 98,
+          "visible": true,
+          "withinViewport": true
+        },
+        "shell": {
+          "x": 290,
+          "y": 44,
+          "width": 1036,
+          "height": 833,
+          "visible": true,
+          "withinViewport": true
+        },
+        "sidebar": {
+          "x": 0,
+          "y": 44,
+          "width": 290,
+          "height": 833,
+          "visible": true,
+          "withinViewport": true
+        },
+        "genericMain": {
+          "x": 290,
+          "y": 44,
+          "width": 1036,
+          "height": 833,
+          "visible": true,
+          "withinViewport": true
+        },
+        "genericInput": {
+          "x": 440,
+          "y": 763,
+          "width": 736,
+          "height": 98,
+          "visible": true,
+          "withinViewport": true
+        },
+        "nativeWindow": {
+          "pass": false,
+          "bound": false,
+          "unsupported": true,
+          "reason": "browser-window-not-found"
+        },
+        "documentVisibility": "visible",
+        "documentHidden": false,
+        "viewport": {
+          "width": 1330,
+          "height": 881
+        },
+        "documentOverflow": {
+          "x": false,
+          "y": false
+        },
+        "expectedThemeId": "rei-crimson-ice",
+        "expectedRevision": "eec0b92f6d56bd467cbb",
+        "readiness": {
+          "windowPass": true,
+          "documentPass": true,
+          "viewportPass": true,
+          "structurePass": true,
+          "nativeWindowPass": false,
+          "fallbackWindowPass": true
+        },
+        "homeComposerPass": true,
+        "pass": true
+      }
+    }
+  ]
+}

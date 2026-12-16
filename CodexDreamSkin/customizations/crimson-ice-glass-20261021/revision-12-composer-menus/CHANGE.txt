@@ -1,0 +1,18 @@
+Revision 12 - composer popup consistency (2026-10-21)
+
+Maps composer-owned ARIA menus and attachment suggestion surfaces onto the
+existing project selector dialog theme. Includes nested ARIA menu ownership,
+scoped popup markers and cleanup, work-location-only width, current permission
+and model row fills, and consistent attachment surface corner shape/header.
+
+Files: engine/assets/renderer-inject.js, engine/assets/rei-glass-chrome.css.
+Active and catalog theme.css received whitespace-only fingerprint refreshes.
+Original files are in backup/. No model, effort, permission or file selection changed.
+
+Validated payload syntax and safe CSS; live revision 8249f6159b5b07612e1f.
+Inspected attachment panel in existing and new chats, permissions popup,
+model strength view, model list view and work-location regression.
+Screenshots and computed surface metrics are saved alongside this note.
+Matching surface: rgba(21,25,38,.94), blur(24px) saturate(1.15), 1px ice border,
+18px superellipse(1.5), shadow 0 0 40px rgba(0,0,0,.36).
+Native popup widths, padding, positioning, scrolling and controls are preserved.

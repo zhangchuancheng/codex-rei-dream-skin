@@ -1,0 +1,23 @@
+/* Local Rei theme: native geometry and typography, quiet main-surface art. */
+html[data-dream-skin="active"] body {
+  background: #0c0f14 !important;
+}
+html[data-dream-skin="active"] [data-ds-part="main"],
+html[data-dream-skin="active"]:not(:has([data-ds-part="main"])) [data-ds-part="home"] {
+  background-color: #0d1016 !important;
+  background-image: linear-gradient(rgba(13,16,22,.86), rgba(13,16,22,.92)), var(--dream-skin-art) !important;
+  background-size: 100% 100%, contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+html[data-dream-skin="active"] [data-ds-part="main"] [data-ds-part="home"],
+html[data-dream-skin="active"] [data-ds-part="thread"] {
+  background-color: transparent !important;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"],
+html[data-dream-skin="active"] [data-ds-part="header"] {
+  background-color: #0d1016 !important;
+}
+html[data-dream-skin="active"] [data-ds-part="composer"] {
+  background-color: #191e26 !important;
+}

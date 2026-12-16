@@ -1,0 +1,42 @@
+/* One complete wallpaper painted once in window coordinates. */
+html[data-dream-skin="active"] body {
+  background-color: #0d1016 !important;
+  background-image: linear-gradient(rgba(13,16,22,.87), rgba(13,16,22,.89)), var(--dream-skin-art) !important;
+  background-size: 100% 100%, cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+html[data-dream-skin="active"] body::before,
+html[data-dream-skin="active"] body::after {
+  content: none !important;
+}
+html[data-dream-skin="active"] [data-ds-part="main"],
+html[data-dream-skin="active"] [data-ds-part="home"],
+html[data-dream-skin="active"] [data-ds-part="thread"],
+html[data-dream-skin="active"] [data-ds-part="sidebar"],
+html[data-dream-skin="active"] [data-sidebar-navigation-root="true"],
+html[data-dream-skin="active"] [data-ds-part="header"],
+html[data-dream-skin="active"] [class*="_ApplicationMenuTopBar_"] {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"],
+html[data-dream-skin="active"] [data-ds-part="sidebar"]::before,
+html[data-dream-skin="active"] [data-ds-part="sidebar"]::after,
+html[data-dream-skin="active"] [data-sidebar-navigation-root="true"] {
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html[data-dream-skin="active"] :is(.app-shell-main-content-top-fade, [data-app-shell-main-content-top-fade]:not(:has(*)), [class*="_MainContentTopFade_"]),
+html[data-dream-skin="active"] [data-thread-scroll-footer="true"] > [class*="_background_"][class*="_surface_"],
+html[data-dream-skin="active"] .thread-scroll-container [class*="_background_"][class*="_fade_"] {
+  background: transparent !important;
+}
+html[data-dream-skin="active"] [data-ds-part="composer"] {
+  background-color: rgba(25,30,38,.84) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}

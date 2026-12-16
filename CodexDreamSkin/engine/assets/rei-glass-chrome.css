@@ -1,0 +1,392 @@
+/* Local theme chrome. The art, full-window crop and scrim match Rei V2. */
+html[data-dream-skin="active"] body {
+  background-color: #0d1016 !important;
+  background-image: linear-gradient(rgba(13,16,22,.87), rgba(13,16,22,.89)), var(--dream-skin-art) !important;
+  background-size: 100% 100%, cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+html[data-dream-skin="active"] body::before,
+html[data-dream-skin="active"] body::after { content: none !important; }
+html[data-dream-skin="active"] [data-ds-part="main"],
+html[data-dream-skin="active"] [data-ds-part="home"],
+html[data-dream-skin="active"] [data-ds-part="thread"] {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html[data-dream-skin="active"] body,
+html[data-dream-skin="active"] #root {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Both top bars reveal the wallpaper without tint, gradient or blur. */
+html[data-dream-skin="active"] [class*="_ApplicationMenuTopBar_"],
+html[data-dream-skin="active"] [data-ds-part="header"] {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #d7eaf6;
+}
+html[data-dream-skin="active"] [class*="_ApplicationMenuTopBar_"] :is(button, [role="menuitem"]):not(:disabled) {
+  color: #c8deed;
+}
+html[data-dream-skin="active"] [class*="_ApplicationMenuTopBar_"] :is(button, [role="menuitem"]):not(:disabled):hover {
+  background-color: rgba(148,209,242,.10);
+  box-shadow: inset 0 0 0 1px rgba(166,218,244,.18);
+  border-radius: 6px;
+}
+html[data-dream-skin="active"] :is(.app-shell-main-content-top-fade, [data-app-shell-main-content-top-fade]:not(:has(*)), [class*="_MainContentTopFade_"]),
+html[data-dream-skin="active"] [data-thread-scroll-footer="true"] > [class*="_background_"][class*="_surface_"],
+html[data-dream-skin="active"] .thread-scroll-container [class*="_background_"][class*="_fade_"] {
+  background: transparent !important;
+}
+
+/* Do not stack a second opaque native plate over the glass input. */
+html[data-dream-skin="active"] [data-ds-part="composer"] {
+  background-image: linear-gradient(135deg, rgba(166,218,244,.09), transparent 48%, rgba(153,49,74,.09));
+}
+html[data-dream-skin="active"] [data-ds-part="composer"] [class*="_ComposerLayoutBody_"],
+html[data-dream-skin="active"] [data-ds-part="composer"] [class*="_ComposerLayoutFooter_"] {
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+/* The native body has its own inset highlight; the outer border is sufficient. */
+html[data-dream-skin="active"] [data-ds-part="composer"] > [data-composer-body] {
+  box-shadow: none !important;
+}
+html[data-dream-skin="active"] [data-ds-part="composer"] .ProseMirror {
+  color: #edf5fc !important;
+  caret-color: #a6daf4;
+}
+html[data-dream-skin="active"] [data-ds-part="composer"] p.placeholder::before {
+  color: #aebbcf !important;
+}
+html[data-dream-skin="active"] [data-ds-part="composer"]
+  :is(button[class~="bg-token-foreground"], button[class~="bg-primary-solid"], button[class~="bg-composer-primary"]) {
+  background: #bce7ff !important;
+  color: #102333 !important;
+  box-shadow: 0 0 0 1px rgba(214,241,255,.22), 0 0 16px rgba(99,173,221,.22) !important;
+}
+html[data-dream-skin="active"] [data-ds-part="composer"]
+  :is(button[class~="bg-token-foreground"], button[class~="bg-primary-solid"], button[class~="bg-composer-primary"]) * {
+  color: currentColor !important;
+}
+
+/* New-chat project and host rail: share the composer's glass without changing geometry. */
+html[data-dream-skin="active"]
+  [data-composer-utility-rail][data-composer-rail-placement="above"] {
+  background-color: rgba(19,27,40,.50) !important;
+  background-image: linear-gradient(135deg, rgba(166,218,244,.09), transparent 48%, rgba(153,49,74,.09)) !important;
+  backdrop-filter: blur(24px) saturate(1.25) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.25) !important;
+  /* Follow the rounded clipping parent so its corners cannot cut off this edge. */
+  border-radius: inherit !important;
+  corner-shape: inherit !important;
+  box-shadow: inset 0 0 0 1px rgba(166,218,244,.28) !important;
+  color: #d5effc;
+}
+html[data-dream-skin="active"]
+  [data-composer-utility-rail][data-composer-rail-placement="above"] button {
+  background-color: transparent !important;
+  color: #c8e3f2 !important;
+  transition: background-color 160ms ease, box-shadow 160ms ease, color 160ms ease;
+}
+html[data-dream-skin="active"]
+  [data-composer-utility-rail][data-composer-rail-placement="above"]
+  :is([data-composer-dropdown-foreground], [class*="_ComposerDropdownLabelValue_"]) {
+  color: #d5effc !important;
+}
+html[data-dream-skin="active"]
+  [data-composer-utility-rail][data-composer-rail-placement="above"] button svg {
+  color: #ace0f7 !important;
+}
+html[data-dream-skin="active"]
+  [data-composer-utility-rail][data-composer-rail-placement="above"]
+  button:not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible, [data-state="open"]) {
+  background-color: rgba(148,209,242,.10) !important;
+  box-shadow: inset 0 0 0 1px rgba(166,218,244,.22) !important;
+  color: #e6f5ff !important;
+}
+html[data-dream-skin="active"]
+  [data-composer-utility-rail][data-composer-rail-placement="above"] button:focus-visible {
+  outline: 2px solid rgba(166,218,244,.80) !important;
+  outline-offset: -2px;
+}
+
+/* Application menus share the project surface while keeping their native geometry. */
+html[data-dream-skin="active"] [role="menu"][data-ds-part="dialog"],
+html[data-dream-skin="active"] [data-ds-composer-popup] {
+  corner-shape: superellipse(1.5);
+}
+html[data-dream-skin="active"] [data-ds-composer-popup="work-location"] {
+  width: 260px;
+}
+html[data-dream-skin="active"]
+  :is([data-ds-composer-popup="work-location"], [data-ds-composer-popup="permissions"])
+  [role="menuitem"]:not([aria-haspopup="menu"]):has(> [data-menu-row-content] > svg:last-child),
+html[data-dream-skin="active"] [data-ds-part="dialog"]
+  :is([role="menuitemradio"], [role="menuitemcheckbox"])[aria-checked="true"],
+html[data-dream-skin="active"] [data-ds-part="dialog"]
+  [role="option"][aria-selected="true"] {
+  background-color: var(--color-background-primary-ghost-hover, rgba(230,237,243,.07));
+}
+html[data-dream-skin="active"] [data-ds-composer-popup="add-context"] {
+  --suggestion-menu-header-background: #151926;
+}
+
+/* Keep native row geometry and click targets; distinguish the selected chat. */
+html[data-dream-skin="active"] [data-ds-part="sidebar"] [data-sidebar-navigation-root="true"],
+html[data-dream-skin="active"] [data-ds-part="sidebar"] > *,
+html[data-dream-skin="active"] [data-ds-part="sidebar"] nav {
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  :is(button, a, [role="button"]) {
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  :is(button, a, [role="button"]):hover {
+  background-color: rgba(148,209,242,.09) !important;
+  box-shadow: inset 0 0 0 1px rgba(166,218,244,.18);
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  :is([class~="bg-token-list-hover-background"], [aria-current="page"]) {
+  background: rgba(100,36,54,.30) !important;
+  color: #f4f5fc !important;
+  border-radius: 11px !important;
+  box-shadow: inset 0 0 0 1px rgba(197,94,116,.42) !important;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"] [aria-current="page"] svg {
+  color: #c8eaff !important;
+}
+
+/* Navigation rail: ice icons and a full crimson selected outline on clear chrome. */
+html[data-dream-skin="active"] [data-ds-part="sidebar"] [data-app-navigation-rail="true"] {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"] [data-app-navigation-rail="true"]
+  :is(button[data-sidebar-destination], button[data-slot="popover-trigger"][aria-haspopup="dialog"]) {
+  color: #ace0f7 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 11px !important;
+  box-shadow: none !important;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"] [data-app-navigation-rail="true"]
+  :is(button[data-sidebar-destination], button[data-slot="popover-trigger"][aria-haspopup="dialog"]) svg {
+  color: #ace0f7 !important;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"] [data-app-navigation-rail="true"]
+  :is(button[data-sidebar-destination], button[data-slot="popover-trigger"][aria-haspopup="dialog"]):is(:hover,:focus-visible) {
+  background: rgba(148,209,242,.07) !important;
+  box-shadow: inset 0 0 0 1px rgba(166,218,244,.24) !important;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"] [data-app-navigation-rail="true"]
+  :is(button[data-sidebar-destination], button[data-slot="popover-trigger"][aria-haspopup="dialog"]):is([data-selected=""], [data-selected="true"], [aria-current="page"], [data-state="open"]) {
+  background: rgba(100,30,51,.30) !important;
+  box-shadow: inset 0 0 0 1.3px rgba(230,88,120,.88), 0 0 10px rgba(198,55,90,.28) !important;
+}
+
+/* The new-chat drop-target attribute disappears on the active home route. */
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  [data-sidebar-navigation-root="true"] [class~="group/nav-list"] > div:first-child > button.sidebar-item:not([data-sidebar-destination]):not([data-sidebar-cycle-item]) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  [data-sidebar-navigation-root="true"] [class~="group/nav-list"] > div:first-child > button.sidebar-item:not([data-sidebar-destination]):not([data-sidebar-cycle-item]):is(:hover,:focus-visible) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  [data-sidebar-navigation-root="true"] [class~="group/nav-list"] > div:first-child > button.sidebar-item:not([data-sidebar-destination]):not([data-sidebar-cycle-item]) :is(.icon-leading-slot, .icon-leading-slot svg, .text-codex-icon-active) {
+  color: #ace0f7 !important;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  [data-sidebar-navigation-root="true"] [class~="group/nav-list"] > div:first-child > button.sidebar-item:not([data-sidebar-destination]):not([data-sidebar-cycle-item]) .text-fade-truncate {
+  color: #ace0f7 !important;
+  font-weight: 500;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  [data-sidebar-navigation-root="true"] [class~="group/nav-list"] > div:first-child > button.sidebar-item:not([data-sidebar-destination]):not([data-sidebar-cycle-item])[aria-current="page"] {
+  background: rgba(76,132,162,.15) !important;
+  border-radius: 13px !important;
+  box-shadow: inset 0 0 0 1.3px rgba(166,218,244,.76), 0 0 10px rgba(125,191,224,.16) !important;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  [data-app-action-sidebar-section-heading] [data-app-action-sidebar-section-toggle] {
+  color: #abd7ed;
+  font-weight: 600;
+}
+
+/* PROJECT LIST PREVIEW A: icons and selection shared with pinned and recent chats. */
+html[data-dream-skin="active"] [data-ds-part="sidebar"] {
+  --rei-project-document-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 18'%3E%3Cpath d='M9.5 1.5H3.5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-10l-4-4Z' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M9.5 1.5v4h4M5 9h6M5 12h4' fill='none' stroke='black' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"] {
+  --rei-project-chevron-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 5.75 4.5 4.5 4.5-4.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  [data-app-action-sidebar-project-row] .icon-leading-slot svg {
+  color: #ace0f7 !important;
+  width: 18px;
+  height: 18px;
+  filter: drop-shadow(0 0 2px rgba(166,218,244,.18));
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  [data-app-action-sidebar-project-row] [data-marquee-content] {
+  color: #e0edf5;
+  font-weight: 500;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  [data-sidebar-project-container-id][role="listitem"]:has([data-app-action-sidebar-thread-selected="true"])
+  [data-app-action-sidebar-project-row] [data-marquee-content] {
+  color: #b9e7fa;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  [data-app-action-sidebar-project-row] {
+  padding-inline-end: 20px;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  [data-app-action-sidebar-project-row]::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 8px;
+  top: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+  background-color: #ace0f7;
+  mask: var(--rei-project-chevron-icon) center / contain no-repeat;
+  pointer-events: none;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  [data-app-action-sidebar-project-row][data-app-action-sidebar-project-collapsed="true"]::after {
+  transform: rotate(-90deg);
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  [data-app-action-sidebar-project-row]:is(:hover,:focus-within)::after {
+  opacity: 0;
+}
+/* Reuse the leading slot or, for rows without one, the title flexbox. */
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  [data-sidebar-project-container-id][role="listitem"] [data-app-action-sidebar-thread-row] {
+  padding-inline-start: calc(var(--padding-row-cell-x,var(--padding-row-x,8px)) + 10px);
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  :is([data-sidebar-project-container-id][role="listitem"] [data-app-action-sidebar-thread-row],
+      [data-app-action-sidebar-section-heading="Recents"] [data-app-action-sidebar-thread-row],
+      [data-app-action-sidebar-thread-row][data-app-action-sidebar-thread-pinned="true"])
+  div:has(> [data-thread-title-trigger]) > div:first-child:not(:has(svg,img,[role="status"]))::before {
+  content: "";
+  display: block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 18px;
+  background-color: #ace0f7;
+  mask: var(--rei-project-document-icon) center / contain no-repeat;
+  pointer-events: none;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  :is([data-sidebar-project-container-id][role="listitem"] [data-app-action-sidebar-thread-row],
+      [data-app-action-sidebar-section-heading="Recents"] [data-app-action-sidebar-thread-row],
+      [data-app-action-sidebar-thread-row][data-app-action-sidebar-thread-pinned="true"]) [data-thread-title] {
+  color: #e5edf5;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  :is([data-sidebar-project-container-id][role="listitem"] [data-app-action-sidebar-thread-row],
+      [data-app-action-sidebar-section-heading="Recents"] [data-app-action-sidebar-thread-row],
+      [data-app-action-sidebar-thread-row][data-app-action-sidebar-thread-pinned="true"])[data-app-action-sidebar-thread-selected="true"] {
+  background: rgba(100,30,51,.30) !important;
+  border-radius: 13px !important;
+  box-shadow: inset 0 0 0 1.3px rgba(230,88,120,.88), 0 0 10px rgba(198,55,90,.28) !important;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  :is([data-sidebar-project-container-id][role="listitem"] [data-app-action-sidebar-thread-row],
+      [data-app-action-sidebar-section-heading="Recents"] [data-app-action-sidebar-thread-row],
+      [data-app-action-sidebar-thread-row][data-app-action-sidebar-thread-pinned="true"])[data-app-action-sidebar-thread-selected="true"] [data-thread-title] {
+  color: #fff3f6;
+  font-weight: 500;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  [data-sidebar-project-container-id][role="listitem"] [data-app-action-sidebar-project-list-id]
+  [role="listitem"]:has(> button[data-optically-align="start"][data-size="xs"][data-variant="ghost"]) {
+  padding-inline-start: calc(var(--padding-row-cell-x,var(--padding-row-x,8px)) + 10px);
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  [data-sidebar-project-container-id][role="listitem"] [data-app-action-sidebar-project-list-id]
+  button[data-optically-align="start"][data-size="xs"][data-variant="ghost"] > span::before {
+  content: "";
+  display: block;
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  margin-inline-end: 6px;
+  background-color: #ace0f7;
+  mask: var(--rei-project-chevron-icon) center / contain no-repeat;
+  pointer-events: none;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  [data-sidebar-project-container-id][role="listitem"] [data-app-action-sidebar-project-show-all="true"]
+  button[data-optically-align="start"][data-size="xs"][data-variant="ghost"] > span::before {
+  transform: rotate(180deg);
+}
+/* END PROJECT LIST PREVIEW A */
+
+/* Padding belongs to the native assistant block; user bubbles retain theirs. */
+html[data-dream-skin="active"] [class~="group/agent-activity"] {
+  box-sizing: border-box;
+  padding: 14px 18px;
+  border: 1px solid rgba(166,218,244,.22);
+  border-radius: 16px;
+  background-color: rgba(18,26,39,.34);
+  backdrop-filter: blur(12px) saturate(1.1);
+  box-shadow: 0 0 20px rgba(0,0,0,.12);
+}
+html[data-dream-skin="active"] [data-local-conversation-final-assistant="true"][data-ds-part="message"],
+html[data-dream-skin="active"] [data-message-author-role="assistant"][data-ds-part="message"] {
+  box-sizing: border-box;
+  padding: 16px 20px;
+  min-width: 0;
+}
+
+/* Share the Safe CSS layer: higher specificity keeps state variants effective after hot reload. */
+@layer dreamskin-community {
+  html[data-dream-skin="active"] [data-ds-part="composer"]:focus-within {
+    --ds-community-composer-border-color: rgba(198,237,255,.95) !important;
+    border-color: rgba(198,237,255,.95) !important;
+    box-shadow: 0 0 28px rgba(0,0,0,.24) !important;
+  }
+  html[data-dream-skin="active"] [data-local-conversation-user-anchor] [data-ds-part="message"],
+  html[data-dream-skin="active"] [data-local-conversation-user-anchor][data-ds-part="message"],
+  html[data-dream-skin="active"] [data-message-author-role="user"][data-ds-part="message"] {
+    background-color: rgba(66,27,42,.54) !important;
+    border-color: rgba(185,89,112,.42) !important;
+    box-shadow: 0 0 22px rgba(0,0,0,.18) !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  @layer dreamskin-community {
+    html[data-dream-skin="active"] :is([data-ds-part="composer"], [data-ds-part="message"],
+      [data-composer-utility-rail][data-composer-rail-placement="above"]) {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background-color: rgba(22,27,39,.96) !important;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-dream-skin="active"] [data-ds-part="sidebar"] :is(button, a, [role="button"]),
+  html[data-dream-skin="active"] [data-composer-utility-rail][data-composer-rail-placement="above"] button {
+    transition: none !important;
+  }
+}

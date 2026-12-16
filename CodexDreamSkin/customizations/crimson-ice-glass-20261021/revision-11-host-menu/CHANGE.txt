@@ -1,0 +1,21 @@
+2026-10-21 - Match work-location menu to the project selector
+
+renderer-inject.js now resolves work-location menus through aria-labelledby and
+the observed Chinese-labelled composer trigger, assigning the existing dialog
+theme part without changing native role=menu or interaction handlers. Mapping is
+restricted to rei-crimson-ice-glass. Other menus remain unmarked.
+
+rei-glass-chrome.css sets this themed menu to the same 260px width as the project
+selector and applies the same selected-row fill to the existing checkmark row.
+The native item rounding, padding, hover/focus behavior and icons are retained.
+
+Active and catalog theme.css contain only matching leading whitespace changes
+to refresh the existing watcher's payload. Before-change files are in backup/.
+
+Validation: payload/Safe CSS passed; ten surface properties and six selected-row
+properties exactly match the measured project selector. Reopening the dropdown
+keeps its theme and current local-computer selection. Original role=menu is kept,
+and no unrelated menus are marked. See style-comparison.json and preview.png.
+
+Compatibility scope: the observed Chinese label and current trailing checkmark
+SVG structure. Recheck those selectors if the application changes these controls.

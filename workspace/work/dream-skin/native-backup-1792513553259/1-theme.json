@@ -1,0 +1,31 @@
+{
+    "schemaVersion":  1,
+    "id":  "rei-crimson-ice",
+    "name":  "绫波丽 · 绯红冰蓝",
+    "brandSubtitle":  "",
+    "tagline":  "",
+    "projectPrefix":  "",
+    "projectLabel":  "选择项目",
+    "statusText":  "",
+    "quote":  "",
+    "image":  "background.jpg",
+    "appearance":  "dark",
+    "art":  {
+                "focusX":  0.5,
+                "focusY":  0.5,
+                "safeArea":  "none",
+                "taskMode":  "ambient"
+            },
+    "colors":  {
+                   "background":  "rgba(10,12,18,0.58)",
+                   "panel":  "rgba(14,18,25,0.84)",
+                   "panelAlt":  "rgba(19,24,33,0.90)",
+                   "accent":  "#9DCCF2",
+                   "accentAlt":  "#C1E3FF",
+                   "secondary":  "#93B5D8",
+                   "highlight":  "#BB424D",
+                   "text":  "#EFF4F9",
+                   "muted":  "#B6C3D1",
+                   "line":  "rgba(157,204,242,0.20)"
+               }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "rei-crimson-ice-glass",
+  "name": "绫波丽 · 暗红冰蓝玻璃",
+  "brandSubtitle": "",
+  "tagline": "",
+  "projectPrefix": "",
+  "projectLabel": "选择项目",
+  "statusText": "",
+  "quote": "",
+  "appearance": "dark",
+  "art": { "focusX": 0.5, "focusY": 0.5, "safeArea": "none", "taskMode": "ambient" },
+  "colors": {
+    "background": "rgba(13,16,22,0.88)",
+    "panel": "rgba(25,18,29,0.46)",
+    "panelAlt": "rgba(19,27,40,0.50)",
+    "accent": "#A6DAF4",
+    "accentAlt": "#D6F1FF",
+    "secondary": "#8FB9D2",
+    "highlight": "#B34D60",
+    "text": "#EDF5FC",
+    "muted": "#AEBBCB",
+    "line": "rgba(166,218,244,0.30)"
+  },
+  "image": "background.png"
+}

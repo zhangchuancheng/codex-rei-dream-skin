@@ -1,0 +1,19 @@
+2026-10-21 - Crisp composer edges and continuous project-rail corners
+
+Cause: the utility rail painted a square inset outline inside a parent clipped
+to 20px superellipse corners. The composer also stacked a native body inset
+highlight, custom border, and 2px focus halo.
+
+Fix in engine/assets/rei-glass-chrome.css:
+- utility rail inherits both border-radius and corner-shape from its parent;
+- composer body's native inset shadow is removed;
+- composer focus no longer adds a second 2px blue halo.
+Existing size, rail inset, overlap, controls and glass background are retained.
+
+Backups are in backup/. Active/catalog Safe CSS received matching whitespace
+changes to refresh the existing watcher's payload without restarting the app.
+
+Validation: final runtime revision 02de805f40df5a52de9a matches source payload.
+Live parent/child corners both 20px 20px 0 0 and superellipse(1.5); body shadow
+is none, focus halo removed, no viewport overflow. Rail remains 710 x 42 and
+composer remains 736 x 99.33. Actual rendered preview is preview.png.

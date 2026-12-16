@@ -1,0 +1,146 @@
+/* Local theme chrome. The art, full-window crop and scrim match Rei V2. */
+html[data-dream-skin="active"] body {
+  background-color: #0d1016 !important;
+  background-image: linear-gradient(rgba(13,16,22,.87), rgba(13,16,22,.89)), var(--dream-skin-art) !important;
+  background-size: 100% 100%, cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+html[data-dream-skin="active"] body::before,
+html[data-dream-skin="active"] body::after { content: none !important; }
+html[data-dream-skin="active"] [data-ds-part="main"],
+html[data-dream-skin="active"] [data-ds-part="home"],
+html[data-dream-skin="active"] [data-ds-part="thread"] {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html[data-dream-skin="active"] body,
+html[data-dream-skin="active"] #root {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Both top bars reveal the wallpaper without tint, gradient or blur. */
+html[data-dream-skin="active"] [class*="_ApplicationMenuTopBar_"],
+html[data-dream-skin="active"] [data-ds-part="header"] {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #d7eaf6;
+}
+html[data-dream-skin="active"] [class*="_ApplicationMenuTopBar_"] :is(button, [role="menuitem"]):not(:disabled) {
+  color: #c8deed;
+}
+html[data-dream-skin="active"] [class*="_ApplicationMenuTopBar_"] :is(button, [role="menuitem"]):not(:disabled):hover {
+  background-color: rgba(148,209,242,.10);
+  box-shadow: inset 0 0 0 1px rgba(166,218,244,.18);
+  border-radius: 6px;
+}
+html[data-dream-skin="active"] :is(.app-shell-main-content-top-fade, [data-app-shell-main-content-top-fade]:not(:has(*)), [class*="_MainContentTopFade_"]),
+html[data-dream-skin="active"] [data-thread-scroll-footer="true"] > [class*="_background_"][class*="_surface_"],
+html[data-dream-skin="active"] .thread-scroll-container [class*="_background_"][class*="_fade_"] {
+  background: transparent !important;
+}
+
+/* Do not stack a second opaque native plate over the glass input. */
+html[data-dream-skin="active"] [data-ds-part="composer"] {
+  background-image: linear-gradient(135deg, rgba(166,218,244,.09), transparent 48%, rgba(153,49,74,.09));
+}
+html[data-dream-skin="active"] [data-ds-part="composer"] [class*="_ComposerLayoutBody_"],
+html[data-dream-skin="active"] [data-ds-part="composer"] [class*="_ComposerLayoutFooter_"] {
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+html[data-dream-skin="active"] [data-ds-part="composer"] .ProseMirror {
+  color: #edf5fc !important;
+  caret-color: #a6daf4;
+}
+html[data-dream-skin="active"] [data-ds-part="composer"] p.placeholder::before {
+  color: #aebbcf !important;
+}
+html[data-dream-skin="active"] [data-ds-part="composer"]
+  :is(button[class~="bg-token-foreground"], button[class~="bg-primary-solid"], button[class~="bg-composer-primary"]) {
+  background: #bce7ff !important;
+  color: #102333 !important;
+  box-shadow: 0 0 0 1px rgba(214,241,255,.22), 0 0 16px rgba(99,173,221,.22) !important;
+}
+html[data-dream-skin="active"] [data-ds-part="composer"]
+  :is(button[class~="bg-token-foreground"], button[class~="bg-primary-solid"], button[class~="bg-composer-primary"]) * {
+  color: currentColor !important;
+}
+
+/* Keep native row geometry and click targets; distinguish the selected chat. */
+html[data-dream-skin="active"] [data-ds-part="sidebar"] [data-sidebar-navigation-root="true"],
+html[data-dream-skin="active"] [data-ds-part="sidebar"] > *,
+html[data-dream-skin="active"] [data-ds-part="sidebar"] nav {
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  :is(button, a, [role="button"]) {
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  :is(button, a, [role="button"]):hover {
+  background-color: rgba(148,209,242,.09) !important;
+  box-shadow: inset 0 0 0 1px rgba(166,218,244,.18);
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"]
+  :is([class~="bg-token-list-hover-background"], [aria-current="page"]) {
+  background: rgba(100,36,54,.30) !important;
+  color: #f4f5fc !important;
+  border-radius: 11px !important;
+  box-shadow: inset 0 0 0 1px rgba(197,94,116,.42) !important;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"] [aria-current="page"] svg {
+  color: #c8eaff !important;
+}
+
+/* Padding belongs to the native assistant block; user bubbles retain theirs. */
+html[data-dream-skin="active"] [class~="group/agent-activity"] {
+  box-sizing: border-box;
+  padding: 14px 18px;
+  border: 1px solid rgba(166,218,244,.22);
+  border-radius: 16px;
+  background-color: rgba(18,26,39,.34);
+  backdrop-filter: blur(12px) saturate(1.1);
+  box-shadow: 0 0 20px rgba(0,0,0,.12);
+}
+html[data-dream-skin="active"] [data-local-conversation-final-assistant="true"][data-ds-part="message"],
+html[data-dream-skin="active"] [data-message-author-role="assistant"][data-ds-part="message"] {
+  box-sizing: border-box;
+  padding: 16px 20px;
+  min-width: 0;
+}
+
+/* Earlier important layer supplies role and focus variants over Safe CSS. */
+@layer rei-glass-variants {
+  html[data-dream-skin="active"] [data-ds-part="composer"]:focus-within {
+    border-color: rgba(198,237,255,.95) !important;
+    box-shadow: 0 0 0 2px rgba(166,218,244,.13), 0 0 28px rgba(0,0,0,.24) !important;
+  }
+  html[data-dream-skin="active"] [data-local-conversation-user-anchor] [data-ds-part="message"],
+  html[data-dream-skin="active"] [data-local-conversation-user-anchor][data-ds-part="message"],
+  html[data-dream-skin="active"] [data-message-author-role="user"][data-ds-part="message"] {
+    background-color: rgba(66,27,42,.54) !important;
+    border-color: rgba(185,89,112,.42) !important;
+    box-shadow: 0 0 22px rgba(0,0,0,.18) !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  @layer rei-glass-variants {
+    html[data-dream-skin="active"] :is([data-ds-part="composer"], [data-ds-part="message"]) {
+      backdrop-filter: none !important;
+      background-color: rgba(22,27,39,.96) !important;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-dream-skin="active"] [data-ds-part="sidebar"] :is(button, a, [role="button"]) {
+    transition: none !important;
+  }
+}

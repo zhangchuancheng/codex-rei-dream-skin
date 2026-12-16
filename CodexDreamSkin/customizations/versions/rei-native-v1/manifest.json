@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "versionId": "rei-native-v1",
+  "label": "版本一",
+  "themeId": "rei-crimson-ice",
+  "createdAt": "2026-10-20T16:45:57.929Z",
+  "engineVersion": "1.5.21",
+  "sourceRuntimeRevision": "eec0b92f6d56bd467cbb",
+  "files": {
+    "ambient.png": "27d794b5e717aa8b5a39da23e70285efe722a8200bbc1dd33cf5dc9f53079ac4",
+    "restore-v1.mjs": "6e56c0d893022fcf66f33783b473565cb863677d412d53e7ab34e914c4603044",
+    "runtime/renderer-inject.js": "2ffb878df284b29f7cd6053ec086fff45b79032f400318c4a993e68ca6056671",
+    "sources/continuous-geometry.js": "b4de697777ed6bd900dd4806dacf256efad08aabd14c1643def02db6e0e73fe7",
+    "sources/continuous-layout.css": "dc69eab908019b5b9a255a46ad80c090994ffbc2110bb31805d08feff4aa90c9",
+    "theme/background.jpg": "10e089e3b3d6ba13f623a11d8d6e37ba80be3499222daf9a83c7d9db680e1669",
+    "theme/theme.css": "b7a76c9dd22f21d4c0adc7961811a0e7f5dc3eef62bb4d3dc282d9d1653397e3",
+    "theme/theme.json": "25ed508b230635c1e7c62e9fc458d9eff24e4146284900c09cf367d290236714",
+    "verification/dream-skin.json": "36d500121a280e09589ef27807bc0901f671951b753e1231d75773a1f16e17b9",
+    "verification/layout.json": "576b21b68c66a2a2fd4a9393dbed5b245d6d33eb14492a11e6d141ec4a9e1d48",
+    "使用说明.md": "1ccc447bcaedd53600926195fd1fae58d44455ec4efeb8b75da71f7672afe60e",
+    "恢复版本一.ps1": "9fadbc9feaa749abc5a43524754cebaa62c258b9b6f48c8391770d10852b4bc8"
+  },
+  "engineCompatibility": {
+    "scripts/injector.mjs": "962041da9de23a9e29dd38568e8c54ea3b200dce37ff3a450cb09b8152583c90",
+    "assets/selectors.json": "939217a45f6502b9939a23f8eb6d1e766d306a94f462adfe38d9d50d0c191873",
+    "assets/dream-skin.css": "6cd518f4f4a2a17ccb7f4bfcf03ecf73fb3f74e9d8f3c9788751aba06f46c828"
+  }
+}

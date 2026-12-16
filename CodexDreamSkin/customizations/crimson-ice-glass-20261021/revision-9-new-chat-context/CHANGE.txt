@@ -1,0 +1,27 @@
+2026-10-21 - New-chat project / host rail
+
+Changed engine/assets/rei-glass-chrome.css for the stable native selector:
+[data-composer-utility-rail][data-composer-rail-placement="above"]
+
+Added matching 50% translucent background, 24px backdrop blur, subtle gradient,
+inset ice-blue edge, icon/text colors, hover/open states, keyboard focus outline,
+and reduced-motion / reduced-transparency preferences. Native layout unchanged.
+
+active-theme/theme.css and themes/rei-crimson-ice-glass/theme.css have one extra
+leading blank line to refresh the running watcher's source fingerprint. Safe CSS
+does not accept comments. No functional community-CSS declarations changed.
+
+Validation: final payload syntax/Safe CSS passed; live revision cf58c1e798c9c1dbdfb4
+matches loadPayload. Project and no-project rails both render with the expected
+background/blur, with no document overflow. Geometry stays 710 x 42 at the same
+position. Project clear/select interactions checked; original project restored.
+Forced focus-visible check confirms a 2px solid outline with -2px offset.
+
+The first injector --once installed the theme but its broader foreground-window
+readiness check returned false (document hidden / browser-window-not-found).
+Subsequent direct renderer checks and captured screenshots verified this change.
+
+Before-change files are in backup/. Restore rei-glass-chrome.css to engine/assets,
+active-theme.css to active-theme/theme.css, and catalog-theme.css to
+themes/rei-crimson-ice-glass/theme.css. The active source change refreshes the
+running injector; next normal theme startup also loads the restored CSS.

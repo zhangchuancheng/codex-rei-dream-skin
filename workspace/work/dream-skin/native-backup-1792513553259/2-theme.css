@@ -1,0 +1,30 @@
+[data-ds-part="sidebar"] {
+  background-color: rgba(10, 13, 20, 0.86);
+  color: #eff4f9;
+}
+[data-ds-part="header"] {
+  background-color: rgba(10, 13, 20, 0.84);
+  color: #eff4f9;
+}
+[data-ds-part="message"] {
+  background-color: rgba(10, 13, 20, 0.38);
+  color: #eff4f9;
+  border-radius: 12px;
+}
+[data-ds-part="composer"] {
+  background-color: rgba(17, 22, 31, 0.92);
+  color: #eff4f9;
+  border-color: rgba(157, 204, 242, 0.30);
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 18px;
+}
+[data-ds-part="composer-toolbar"] {
+  background-color: rgba(17, 22, 31, 0.90);
+  color: #dbeafb;
+}
+[data-ds-part="dialog"] {
+  background-color: rgba(17, 22, 31, 0.98);
+  color: #eff4f9;
+  border-color: rgba(157, 204, 242, 0.25);
+}

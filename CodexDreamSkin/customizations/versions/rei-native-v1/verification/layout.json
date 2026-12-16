@@ -1,0 +1,92 @@
+{
+  "revision": "eec0b92f6d56bd467cbb",
+  "scope": {
+    "state": "thread",
+    "baseState": "thread",
+    "overlay": false,
+    "level": "L1",
+    "missingL1": []
+  },
+  "visibility": "visible",
+  "stylePresent": true,
+  "characterGeometryPass": true,
+  "expected": {
+    "left": 290.666667,
+    "top": 169.47918710546872,
+    "width": 1035.333333,
+    "height": 582.3749998125
+  },
+  "actual": {
+    "left": 290.667,
+    "top": 169.479,
+    "width": 1035.333,
+    "height": 582.375
+  },
+  "viewport": {
+    "w": 1330,
+    "h": 881
+  },
+  "overflow": {
+    "x": false,
+    "y": false
+  },
+  "body": {
+    "x": 0,
+    "y": 0,
+    "w": 1330,
+    "h": 881.3333740234375,
+    "bg": "rgb(13, 16, 22)",
+    "image": "linear-gradient(rgba(13, 16, 22, 0.82), rgba(13, 16, 22, 0.86)), url(\"data:image/png;base64,iVBORw0K",
+    "display": "block"
+  },
+  "artLayer": {
+    "left": "290.667px",
+    "top": "169.479px",
+    "width": "1035.32px",
+    "height": "582.375px",
+    "pointerEvents": "none"
+  },
+  "themeOrnamentsAbsent": true,
+  "parts": [
+    {
+      "part": "sidebar",
+      "x": 0,
+      "y": 44,
+      "w": 290,
+      "h": 833.3333740234375,
+      "bg": "rgba(13, 16, 22, 0.12)",
+      "image": "none",
+      "display": "flex"
+    },
+    {
+      "part": "header",
+      "x": 290,
+      "y": 44,
+      "w": 1036,
+      "h": 52,
+      "bg": "rgba(13, 16, 22, 0.18)",
+      "image": "none",
+      "display": "flex"
+    },
+    {
+      "part": "main",
+      "x": 290,
+      "y": 44,
+      "w": 1036,
+      "h": 833.3333740234375,
+      "bg": "rgba(0, 0, 0, 0)",
+      "image": "none",
+      "display": "flex"
+    },
+    {
+      "part": "composer",
+      "x": 440.3333435058594,
+      "y": 763.3333740234375,
+      "w": 736,
+      "h": 98,
+      "bg": "rgba(25, 30, 38, 0.76)",
+      "image": "none",
+      "display": "flex"
+    }
+  ]
+}

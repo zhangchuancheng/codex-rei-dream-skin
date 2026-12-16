@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "versionId": "rei-native-v2",
+  "label": "版本二",
+  "themeId": "rei-crimson-ice-v2",
+  "createdAt": "2026-10-20T16:59:08.171Z",
+  "engineVersion": "1.5.21",
+  "sourceRuntimeRevision": "a71159093ae5cd5c6b60",
+  "files": {
+    "background.png": "d700c8f6d8c4df0700a5fb7c88399843f8695ff1a33e9bdef954f01877bffdc7",
+    "renderer-inject.js": "ea6635cb69572108d5f99b21b3da2839d354e3f13186dfa3b58637b09d6bdc57",
+    "restore-v2.mjs": "64c7a3d12673844bd3c29d70675d7a1706f1f234055023efd83fca9f400866c3",
+    "theme.css": "90f325113f267f88eac548f570d6cdf218b7a6aa968633dbb6cbd0fefbc9a0e7",
+    "theme.json": "1606326b2a613dfec394af8d448782dd5560d3f5b4e4f913b2b61bf41b8b16fc",
+    "使用说明.md": "613730f3ffe0754af2d11a9ab47b918746f382c39b10eedc2b57c75d844f3f61",
+    "恢复版本二.ps1": "299b58ee27e801fb454917097fbbb6ee2cde45dfb378efde8a1a97f9592c1753",
+    "整窗样式.css": "e62cd29485634a91ace1991c62e3d9def46b91a5a422098b4a61e508d3d4d967",
+    "验证记录.json": "8dc76b18c07414c6f3bce0222fbc82e178c8eeefdfa35e4bbf234c78f0d7f91d"
+  },
+  "engineCompatibility": {
+    "scripts/injector.mjs": "962041da9de23a9e29dd38568e8c54ea3b200dce37ff3a450cb09b8152583c90",
+    "assets/selectors.json": "939217a45f6502b9939a23f8eb6d1e766d306a94f462adfe38d9d50d0c191873",
+    "assets/dream-skin.css": "6cd518f4f4a2a17ccb7f4bfcf03ecf73fb3f74e9d8f3c9788751aba06f46c828"
+  }
+}

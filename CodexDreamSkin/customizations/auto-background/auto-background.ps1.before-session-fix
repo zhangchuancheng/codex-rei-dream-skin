@@ -1,0 +1,213 @@
+[CmdletBinding()]
+param([switch]$Inspect, [switch]$Once)
+
+$ErrorActionPreference = 'Stop'
+$autoRoot = $PSScriptRoot
+$skinRoot = [IO.Path]::GetFullPath((Join-Path $autoRoot '..\..'))
+$engineScripts = Join-Path $skinRoot 'engine\scripts'
+$powershellExe = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+. (Join-Path $autoRoot 'decision.ps1')
+. (Join-Path $autoRoot 'native-process.ps1')
+. (Join-Path $engineScripts 'common-windows.ps1')
+
+function Write-AutoStatus {
+  param([string]$Status, [string]$Detail = '')
+  $key = "$Status|$Detail"
+  if ($script:lastStatusKey -ceq $key) { return }
+  $script:lastStatusKey = $key
+  $record = [ordered]@{
+    time = [DateTimeOffset]::Now.ToString('o')
+    processId = $PID
+    status = $Status
+    detail = $Detail
+  }
+  $json = $record | ConvertTo-Json -Compress
+  $utf8 = New-Object Text.UTF8Encoding($false)
+  [IO.File]::WriteAllText((Join-Path $autoRoot 'status.json'), $json, $utf8)
+  [IO.File]::AppendAllText((Join-Path $autoRoot 'activity.jsonl'), $json + "`r`n", $utf8)
+}
+
+function Get-CodexMainProcesses {
+  # Only registered OpenAI.Codex processes are eligible for a restart.
+  if (-not (Get-Process -Name ChatGPT -ErrorAction SilentlyContinue)) { return @() }
+  return @(Get-CimInstance Win32_Process -Filter "Name = 'ChatGPT.exe'" |
+    Where-Object {
+      $_.CommandLine -and $_.CommandLine -notmatch '(?:^|\s)--type=' -and
+      $_.ExecutablePath -match '\\WindowsApps\\OpenAI\.Codex_[^\\]+\\app\\ChatGPT\.exe$'
+    })
+}
+
+function Test-RecordedInjector {
+  param([AllowNull()][object]$State)
+  if ($null -eq $State -or -not $State.injectorPid -or -not $State.injectorStartedAt) { return $false }
+  $worker = Get-Process -Id ([int]$State.injectorPid) -ErrorAction SilentlyContinue
+  if (-not $worker -or -not $worker.Path) { return $false }
+  if (-not (Test-DreamSkinPathEqual -Left $worker.Path -Right "$($State.nodePath)")) { return $false }
+  return (Get-DreamSkinProcessStartedAt -ProcessId $worker.Id) -ceq "$($State.injectorStartedAt)"
+}
+
+$script:lastStatusKey = ''
+$sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+$singleton = New-Object Threading.Mutex($false, "Local\CodexDreamSkin.$sid.AutoBackground")
+$ownsMutex = $false
+$suspended = $false
+$healthySignature = ''
+$lastAudit = [DateTime]::MinValue
+try {
+  if (-not $Inspect) {
+    try { $ownsMutex = $singleton.WaitOne(0) }
+    catch [Threading.AbandonedMutexException] { $ownsMutex = $true }
+    if (-not $ownsMutex) { exit 0 }
+    Write-AutoStatus 'watching' 'Automatically applies the existing theme when Codex is opened.'
+  }
+
+  do {
+    try {
+      $disabled = Test-Path -LiteralPath (Join-Path $autoRoot 'disabled')
+      $paused = Test-Path -LiteralPath (Join-Path $skinRoot 'paused')
+      $mains = @(Get-CodexMainProcesses)
+      if ($mains.Count -gt 1) { throw 'Multiple Codex main processes found; no application was restarted.' }
+      $hasCodex = $mains.Count -eq 1
+      $hasWindow = $false
+      $signature = ''
+      if ($hasCodex) {
+        $main = $mains[0]
+        $mainHandle = Get-Process -Id $main.ProcessId -ErrorAction SilentlyContinue
+        $hasWindow = $null -ne $mainHandle -and $mainHandle.MainWindowHandle -ne [IntPtr]::Zero
+        $signature = "$($main.ProcessId):$($main.CreationDate.ToUniversalTime().Ticks)"
+      } else {
+        $suspended = $false
+        $healthySignature = ''
+      }
+
+      $state = $null
+      $endpointVerified = $false
+      $injectorVerified = $false
+      $port = 9335
+      if ($hasCodex -and $hasWindow -and -not $disabled -and -not $paused -and -not $suspended) {
+        $state = Read-DreamSkinState -Path (Join-Path $skinRoot 'state.json')
+        if ($null -ne $state -and $state.port) { $port = [int]$state.port }
+        $injectorVerified = Test-RecordedInjector -State $state
+        if (-not $Inspect -and $signature -ceq $healthySignature -and $injectorVerified -and
+            ((Get-Date) - $lastAudit).TotalSeconds -lt 60) {
+          $endpointVerified = $true
+        } else {
+          $install = @(Get-DreamSkinRegisteredCodexInstalls | Where-Object {
+            Test-DreamSkinPathEqual -Left $_.Executable -Right $main.ExecutablePath
+          })
+          if ($install.Count -ne 1) { throw 'Running Codex package identity could not be verified; no restart was attempted.' }
+          $identity = Get-DreamSkinVerifiedCdpIdentity -Port $port -Codex $install[0]
+          $endpointVerified = $null -ne $identity
+          if ($endpointVerified -and ($null -eq $state -or $identity.BrowserId -cne "$($state.browserId)")) {
+            $injectorVerified = $false
+          }
+          $lastAudit = Get-Date
+        }
+      }
+
+      $decision = Get-AutoBackgroundDecision -Disabled $disabled -Paused $paused `
+        -HasCodex $hasCodex -HasWindow $hasWindow -Suspended $suspended `
+        -EndpointVerified $endpointVerified -InjectorVerified $injectorVerified
+      if ($Inspect) {
+        [pscustomobject]@{ decision=$decision; processSignature=$signature; port=$port;
+          endpointVerified=$endpointVerified; injectorVerified=$injectorVerified;
+          paused=$paused; hasWindow=$hasWindow } | ConvertTo-Json -Compress
+        break
+      }
+      Write-AutoStatus $decision $signature
+      if ($decision -eq 'disabled') { break }
+      if ($decision -eq 'healthy') { $healthySignature = $signature }
+
+      if ($decision -in @('attach', 'restart-with-background')) {
+        # Respect manual theme operations rather than racing them.
+        $otherApply = @(Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe'" |
+          Where-Object { $_.CommandLine -like '*\start-dream-skin.ps1*' })
+        if ($otherApply.Count -gt 0) {
+          Write-AutoStatus 'waiting-for-manual-apply'
+        } else {
+          # Recheck the exact instance immediately before granting restart.
+          $latest = @(Get-CodexMainProcesses)
+          if ($latest.Count -eq 1 -and $latest[0].ProcessId -eq $main.ProcessId -and
+              $latest[0].CreationDate -eq $main.CreationDate) {
+            $token = [Guid]::NewGuid().ToString('N')
+            $startScript = Join-Path $engineScripts 'start-dream-skin.ps1'
+            $arguments = '-NoProfile -STA -WindowStyle Hidden -ExecutionPolicy RemoteSigned -File "' +
+              $startScript + '" -RequireUnpaused -OperationLockTimeoutMilliseconds 1000 -ResultToken ' + $token
+            if ($decision -eq 'restart-with-background') { $arguments += ' -RestartExisting' }
+            Write-AutoStatus 'applying' $decision
+            $applyExitCode = Invoke-AutoBackgroundProcess -FilePath $powershellExe -Arguments $arguments `
+              -OutputPath (Join-Path $autoRoot 'last-apply.log') `
+              -ErrorPath (Join-Path $autoRoot 'last-apply-error.log')
+            $result = Read-DreamSkinStartResult -StateRoot $skinRoot -Token $token
+            if ($applyExitCode -ne 0 -or $result.outcome -cne 'success') {
+              throw "Background apply failed: $($result.category); exit $applyExitCode. Automatic retries are suspended until Codex closes."
+            }
+            Write-AutoStatus 'applied' 'The Dream Skin launcher confirmed rendered theme success.'
+            $healthySignature = ''
+
+            # Record an independent rendered-state check for the current launch.
+            $verifyScript = Join-Path $engineScripts 'verify-dream-skin.ps1'
+            $verifyArgs = '-NoProfile -WindowStyle Hidden -ExecutionPolicy RemoteSigned -File "' +
+              $verifyScript + '" -ScreenshotPath "' + (Join-Path $autoRoot 'last-restored.png') + '"'
+            $verifyExitCode = Invoke-AutoBackgroundProcess -FilePath $powershellExe -Arguments $verifyArgs `
+              -OutputPath (Join-Path $autoRoot 'last-verify.json') `
+              -ErrorPath (Join-Path $autoRoot 'last-verify-error.log')
+            if ($verifyExitCode -eq 0) {
+              Write-AutoStatus 'verified' 'The visible wallpaper passed the independent renderer check.'
+              $reopenRequest = Join-Path $autoRoot 'reopen-test.request'
+              $reopenRunning = Join-Path $autoRoot 'reopen-test.running.json'
+              if (Test-Path -LiteralPath $reopenRequest) {
+                # One explicitly requested installation check, not a recurring restart.
+                $baselineState = Read-DreamSkinState -Path (Join-Path $skinRoot 'state.json')
+                $baseline = [ordered]@{
+                  startedAt = [DateTimeOffset]::Now.ToString('o')
+                  watcherPid = $PID
+                  oldBrowserId = $baselineState.browserId
+                  ordinaryLaunch = $true
+                }
+                $baseline | ConvertTo-Json | Set-Content -LiteralPath $reopenRunning -Encoding UTF8
+                Remove-Item -LiteralPath $reopenRequest -Force
+                Copy-Item -LiteralPath (Join-Path $autoRoot 'last-verify.json') -Destination (Join-Path $autoRoot 'before-reopen-verify.json')
+                Copy-Item -LiteralPath (Join-Path $autoRoot 'last-restored.png') -Destination (Join-Path $autoRoot 'before-reopen.png') -ErrorAction SilentlyContinue
+                $reopenInstall = Get-DreamSkinCodexInstall
+                Write-AutoStatus 'testing-reopen' 'Closing Codex and opening the normal registered application once.'
+                Stop-DreamSkinCodex -Codex $reopenInstall -AllowForce
+                Start-Sleep -Seconds 3
+                $null = Start-DreamSkinCodex -Codex $reopenInstall
+                $healthySignature = ''
+              } elseif (Test-Path -LiteralPath $reopenRunning) {
+                $baseline = Get-Content -LiteralPath $reopenRunning -Raw | ConvertFrom-Json
+                $finalState = Read-DreamSkinState -Path (Join-Path $skinRoot 'state.json')
+                $finalTheme = Get-Content -LiteralPath (Join-Path $skinRoot 'active-theme\theme.json') -Raw | ConvertFrom-Json
+                $report = [ordered]@{
+                  pass = ($baseline.watcherPid -eq $PID -and $baseline.oldBrowserId -cne $finalState.browserId)
+                  completedAt = [DateTimeOffset]::Now.ToString('o')
+                  ordinaryExitAndReopenTest = $true
+                  sameWatcherSurvived = ($baseline.watcherPid -eq $PID)
+                  newBrowserSession = ($baseline.oldBrowserId -cne $finalState.browserId)
+                  renderedThemeVerified = $true
+                  theme = $finalTheme.id
+                  watcherPid = $PID
+                }
+                $report | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $autoRoot 'reopen-test-result.json') -Encoding UTF8
+                Remove-Item -LiteralPath $reopenRunning -Force
+                Write-AutoStatus 'reopen-test-complete' ($report | ConvertTo-Json -Compress)
+              }
+            } else {
+              Write-AutoStatus 'verification-pending' 'Apply succeeded; inspect last-verify.json for the additional check.'
+            }
+          }
+        }
+      }
+    } catch {
+      if ($Inspect) { throw }
+      $suspended = $true
+      $healthySignature = ''
+      Write-AutoStatus 'suspended-after-failure' $_.Exception.Message
+    }
+    if (-not $Once) { Start-Sleep -Seconds 3 }
+  } while (-not $Once)
+} finally {
+  if ($ownsMutex) { $singleton.ReleaseMutex() }
+  $singleton.Dispose()
+}

@@ -1,0 +1,27 @@
+Revision 13 - application menu consistency (2026-10-21)
+
+Only for rei-crimson-ice-glass, maps all role=menu surfaces to the existing
+project selector dialog theme. Includes top application menus, profile/mode,
+sidebar options, project/chat/message action menus and their nested submenus.
+Native geometry, positioning, hover behavior, disabled/danger colors and actions
+are preserved. Composer-specific width/header markers remain unchanged.
+Selected radio/checkbox menu rows and dialog option rows use the same light fill.
+
+Production files: engine/assets/renderer-inject.js, engine/assets/rei-glass-chrome.css.
+Active/catalog theme.css received whitespace-only watcher fingerprint refreshes.
+Pre-change files are in backup/.
+
+Payload/safe CSS validation passed; live revision 5b2c0947b56d247a9255.
+Live verification: 12 root menus and 10 submenu cases passed surface checks.
+See roots-after.json and PNGs. No option selections or settings changed.
+Installed Select source confirms its surface already has role=dialog; its inner
+role=listbox was intentionally not given another surface/border.
+
+Boundary: sidebar right-click uses electronBridge.showContextMenu / Electron
+native Menu, not a renderer DOM menu. It is outside CSS theme coverage.
+No bridge override, native menu replacement or installed package edit was made.
+
+Audit notes: initial in-renderer async batch timed out; the completed audit uses
+host-side waits between synchronous CDP actions. An additional settings navigation
+attempt did not open the settings entry; settings popup coverage was checked from
+installed source, not reported as a live settings-menu test.

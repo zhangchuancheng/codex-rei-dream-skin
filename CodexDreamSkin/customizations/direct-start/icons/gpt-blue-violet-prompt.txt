@@ -1,0 +1,7 @@
+Generated with the built-in image_gen tool on 2026-10-21.
+Reference: the installed GPT application knot icon, exported from Codex.ico.
+Final PNG: gpt-blue-violet.png
+Windows icon: gpt-blue-violet.ico (16, 20, 24, 32, 40, 48, 64, 96, 128, 256 px)
+
+Final prompt:
+Create a finished square Windows application icon using the supplied white GPT / OpenAI six-loop knot as the exact logo reference. Keep that white interwoven knot clean and geometrically accurate, with exactly the same six-loop topology and central hexagonal opening. Place the white logo centrally on an elegant vivid electric-blue to violet gradient background that fills the ENTIRE square canvas edge to edge. The background is fully opaque, smooth and flat, with no transparent areas, no black areas, no texture and no noise. The white logo occupies 76 percent of the square width and height, with comfortable equal margin on every side. The open spaces within the knot show the same smooth blue-violet gradient background. Use crisp antialiased edges and large simple shapes readable at 32px. Flat vector-like design, premium clean app icon. No extra symbols, no dot, no badge, no border, no stars, no text, no watermark, no 3D, no lighting effects, no glow, no distressing. Square 1024 by 1024 PNG, opaque full-bleed gradient background.

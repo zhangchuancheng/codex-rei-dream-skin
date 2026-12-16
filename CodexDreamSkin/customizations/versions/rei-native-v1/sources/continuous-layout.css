@@ -1,0 +1,55 @@
+/* Continuous background with the untouched source anchored to the native main. */
+html[data-dream-skin="active"] body {
+  isolation: isolate;
+  background-color: #0d1016 !important;
+  background-image: linear-gradient(rgba(13,16,22,.82), rgba(13,16,22,.86)), __REI_AMBIENT_IMAGE__ !important;
+  background-size: 100% 100%, cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+html[data-dream-skin="active"] body::before {
+  content: "";
+  position: fixed;
+  left: var(--ds-rei-art-left, 22vw);
+  top: var(--ds-rei-art-top, 18vh);
+  width: var(--ds-rei-art-width, 78vw);
+  height: var(--ds-rei-art-height, 44vw);
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(13,16,22,.87), rgba(13,16,22,.91)), var(--dream-skin-art);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+    linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+  mask-composite: intersect;
+}
+html[data-dream-skin="active"] [data-ds-part="main"],
+html[data-dream-skin="active"] [data-ds-part="home"],
+html[data-dream-skin="active"] [data-ds-part="thread"] {
+  background: transparent !important;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"] {
+  background: rgba(13,16,22,.12) !important;
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"] [data-sidebar-navigation-root="true"] {
+  background: rgba(13,16,22,.12) !important;
+}
+html[data-dream-skin="active"] [data-ds-part="header"],
+html[data-dream-skin="active"] [class*="_ApplicationMenuTopBar_"] {
+  background: rgba(13,16,22,.18) !important;
+  backdrop-filter: blur(12px);
+}
+html[data-dream-skin="active"] :is(.app-shell-main-content-top-fade, [data-app-shell-main-content-top-fade]:not(:has(*)), [class*="_MainContentTopFade_"]) {
+  background: linear-gradient(rgba(13,16,22,.18), transparent) !important;
+}
+html[data-dream-skin="active"] [data-thread-scroll-footer="true"] > [class*="_background_"][class*="_surface_"] {
+  background: rgba(13,16,22,.08) !important;
+}
+html[data-dream-skin="active"] .thread-scroll-container [class*="_background_"][class*="_fade_"] {
+  background: linear-gradient(to top, rgba(13,16,22,.08), transparent) !important;
+}
+html[data-dream-skin="active"] [data-ds-part="composer"] {
+  background-color: rgba(25,30,38,.76) !important;
+  backdrop-filter: blur(12px);
+}

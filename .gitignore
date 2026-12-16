@@ -1,0 +1,12 @@
+cdp-profile/
+*.toml
+*.toml.*
+*.log
+*.lnk
+*.jsonl
+.env*
+state.json
+*.pfx
+*.key
+*.pem
+Thumbs.db
